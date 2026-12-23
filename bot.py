@@ -12,8 +12,8 @@ from telethon.sync import TelegramClient
 API_TOKEN = os.getenv("BOT_TOKEN", "ضع_توكن_البوت_هنا")
 OWNER_ID = int(os.getenv("OWNER_ID", "123456789"))
 
-API_ID = int(os.getenv("TG_API_ID", "123456"))
-API_HASH = os.getenv("TG_API_HASH", "ضع_الهاش_هنا")
+API_ID = int(os.getenv("TG_API_ID", "39688640"))
+API_HASH = os.getenv("TG_API_HASH", "78e7fa93ba42cadd097c01c5069ee40b")
 SESSION_NAME = os.getenv("TG_SESSION", "report_session")
 
 GMAIL_USER = os.getenv("GMAIL_USER", "your_email@gmail.com")
