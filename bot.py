@@ -12,7 +12,7 @@ import telebot
 bot_token = '9038554834:AAHZk_DmNwSpEoAPsJET-n4G4GFPpp4-RXM'
 bot = telebot.TeleBot(bot_token)
 user_data = {}
-allowed_users = ['9136922044']
+allowed_users = ['8499999936']
 admin_id = '9136922044'
 subscription_data = {}
 
