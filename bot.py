@@ -72,7 +72,7 @@ def stop(message):
 
 @bot.message_handler(commands=['admin'])
 def show_admin_commands(message):
-    if str(message.from_user.id) == '217404671':  
+    if str(message.from_user.id) == '9136922044':  
         bot.send_message(message.chat.id, 'اختر الأمر الذي ترغب في تنفيذه:', reply_markup=admin_keyboard)
     else:
         bot.reply_to(message, 'أنت لست عتوي بزوني اصيل')
