@@ -24,47 +24,46 @@ ONE_MINUTE = 60
 MAX_MESSAGE_LENGTH = 4096
 
 USAGE_GUIDE_TEXT = (
-    "أهلاً بك في Team Reports\n\n"
-    "طريقة الاستعمال:\n"
-    "1️⃣ اضغط (🟢 بدء الإرسال) لبدء العملية، أو (🛑 إيقاف الإرسال) للإيقاف.\n"
-    "2️⃣ أضف حسابات الإرسال عبر (🔵 إضافة حسابات الإرسال) بالصيغة: email:pass.\n"
-    "3️⃣ أضف إيميلات المستلمين عبر (🟣 إضافة إيميل المستلم).\n"
-    "4️⃣ عيّن الموضوع والنص عبر (🟡 تعيين الموضوع والنص) بالصيغة: الموضوع:النص.\n"
-    "5️⃣ حدد الفاصل وعدد الرسائل عبر (🟠 تعيين الفاصل وعدد الرسائل) بالصيغة: الثواني:العدد.\n"
-    "6️⃣ استخدم أزرار العرض والحذف أو المسح لإدارة بياناتك بسهولة."
+    "طريقة الاستعمال في Team Reports:\n\n"
+    "1. أضف حسابات الإرسال عبر زر (إضافة حسابات الإرسال) بالصيغة: email:pass\n"
+    "2. أضف إيميلات المستلمين عبر زر (إضافة إيميل المستلم)\n"
+    "3. عيّن الموضوع والنص عبر زر (تعيين الموضوع والنص) بالصيغة: الموضوع:النص\n"
+    "4. حدد الفاصل وعدد الرسائل عبر زر (تعيين الفاصل وعدد الرسائل) بالصيغة: الثواني:العدد\n"
+    "5. اضغط (بدء الإرسال) للبدء، أو (إيقاف الإرسال) / الأمر /stop للإيقاف"
 )
 
 keyboard = telebot.types.InlineKeyboardMarkup(row_width=2)
-btn_add_recipient = telebot.types.InlineKeyboardButton('🟣 إضافة إيميل المستلم', callback_data='add_recipient')
-btn_add_sender = telebot.types.InlineKeyboardButton('🔵 إضافة حسابات الإرسال', callback_data='add_sender')
-btn_set_subject_message = telebot.types.InlineKeyboardButton('🟡 تعيين الموضوع والنص', callback_data='set_subject_message')
-btn_set_interval_message_count = telebot.types.InlineKeyboardButton('🟠 تعيين الفاصل وعدد الرسائل', callback_data='set_interval_message_count')
-btn_start_sending = telebot.types.InlineKeyboardButton('🟢 بدء الإرسال', callback_data='start_sending')
-btn_show_accounts = telebot.types.InlineKeyboardButton('🩵 عرض حساباتي', callback_data='show_accounts')
-btn_show_all_info = telebot.types.InlineKeyboardButton('🤍 عرض جميع المعلومات', callback_data='show_all_info')
-btn_clear_all_info = telebot.types.InlineKeyboardButton('🔴 مسح كل المعلومات', callback_data='clear_all_info')
-btn_delete_email = telebot.types.InlineKeyboardButton('🟤 حذف حساب إرسال', callback_data='delete_email')
-btn_stop_sending = telebot.types.InlineKeyboardButton('🛑 إيقاف الإرسال', callback_data='stop_sending')
-btn_delete_klishes = telebot.types.InlineKeyboardButton('🟠 حذف المواضيع والنصوص', callback_data='delete_klishes')
+btn_add_recipient = telebot.types.InlineKeyboardButton('إضافة إيميل المستلم', callback_data='add_recipient')
+btn_add_sender = telebot.types.InlineKeyboardButton('إضافة حسابات الإرسال', callback_data='add_sender')
+btn_set_subject_message = telebot.types.InlineKeyboardButton('تعيين الموضوع والنص', callback_data='set_subject_message')
+btn_set_interval_message_count = telebot.types.InlineKeyboardButton('تعيين الفاصل وعدد الرسائل', callback_data='set_interval_message_count')
+btn_start_sending = telebot.types.InlineKeyboardButton('بدء الإرسال', callback_data='start_sending')
+btn_show_accounts = telebot.types.InlineKeyboardButton('عرض حساباتي', callback_data='show_accounts')
+btn_show_all_info = telebot.types.InlineKeyboardButton('عرض جميع المعلومات', callback_data='show_all_info')
+btn_clear_all_info = telebot.types.InlineKeyboardButton('مسح كل المعلومات', callback_data='clear_all_info')
+btn_delete_email = telebot.types.InlineKeyboardButton('حذف حساب إرسال', callback_data='delete_email')
+btn_stop_sending = telebot.types.InlineKeyboardButton('إيقاف الإرسال', callback_data='stop_sending')
+btn_delete_klishes = telebot.types.InlineKeyboardButton('حذف المواضيع والنصوص', callback_data='delete_klishes')
+btn_how_to_use = telebot.types.InlineKeyboardButton('طريقة الاستعمال', callback_data='how_to_use')
 
 keyboard.add(btn_start_sending, btn_delete_klishes)
 keyboard.add(btn_add_recipient, btn_add_sender)
 keyboard.add(btn_set_subject_message, btn_set_interval_message_count)
 keyboard.add(btn_show_all_info, btn_clear_all_info)
 keyboard.add(btn_delete_email, btn_show_accounts)
-keyboard.add(btn_stop_sending)
+keyboard.add(btn_stop_sending, btn_how_to_use)
 
 admin_keyboard = telebot.types.InlineKeyboardMarkup(row_width=2)
-btn_add_subscriber = telebot.types.InlineKeyboardButton('🟢 إضافة مستخدم', callback_data='add_subscriber')
-btn_show_subscribers = telebot.types.InlineKeyboardButton('🔵 عرض المستخدمين', callback_data='show_subscribers')
-btn_remove_subscriber = telebot.types.InlineKeyboardButton('🔴 حذف مستخدم', callback_data='remove_subscriber')
+btn_add_subscriber = telebot.types.InlineKeyboardButton('إضافة مستخدم', callback_data='add_subscriber')
+btn_show_subscribers = telebot.types.InlineKeyboardButton('عرض المستخدمين', callback_data='show_subscribers')
+btn_remove_subscriber = telebot.types.InlineKeyboardButton('حذف مستخدم', callback_data='remove_subscriber')
 admin_keyboard.add(btn_add_subscriber, btn_show_subscribers, btn_remove_subscriber)
 
 duration_keyboard = telebot.types.InlineKeyboardMarkup(row_width=2)
-btn_one_day = telebot.types.InlineKeyboardButton('🟢 يوم واحد', callback_data='duration_1_day')
-btn_one_week = telebot.types.InlineKeyboardButton('🔵 أسبوع واحد', callback_data='duration_1_week')
-btn_one_month = telebot.types.InlineKeyboardButton('🟡 شهر واحد', callback_data='duration_1_month')
-btn_one_year = telebot.types.InlineKeyboardButton('🟣 سنة واحدة', callback_data='duration_1_year')
+btn_one_day = telebot.types.InlineKeyboardButton('يوم واحد', callback_data='duration_1_day')
+btn_one_week = telebot.types.InlineKeyboardButton('أسبوع واحد', callback_data='duration_1_week')
+btn_one_month = telebot.types.InlineKeyboardButton('شهر واحد', callback_data='duration_1_month')
+btn_one_year = telebot.types.InlineKeyboardButton('سنة واحدة', callback_data='duration_1_year')
 duration_keyboard.add(btn_one_day, btn_one_week, btn_one_month, btn_one_year)
 
 
@@ -93,7 +92,7 @@ def start(message):
     pending_actions.pop(user_id, None)
     if is_authorized(user_id):
         add_user_to_data(user_id)
-        bot.reply_to(message, USAGE_GUIDE_TEXT, reply_markup=keyboard)
+        bot.reply_to(message, 'أهلاً بك في Team Reports', reply_markup=keyboard)
     else:
         bot.reply_to(message, 'أنت غير مشترك، تواصل مع @re_4_8')
 
@@ -122,40 +121,43 @@ def handle_callback(call):
     user_id = str(call.from_user.id)
     add_user_to_data(user_id)
 
-    if call.data == 'add_recipient':
+    if call.data == 'how_to_use':
+        bot.answer_callback_query(call.id)
+        bot.send_message(call.message.chat.id, USAGE_GUIDE_TEXT)
+    elif call.data == 'add_recipient':
         pending_actions[user_id] = 'add_recipient'
         bot.edit_message_text(
             chat_id=call.message.chat.id,
             message_id=call.message.message_id,
-            text="🟣 قم بإرسال إيميلات المستلمين بهذه الطريقة:\nemail@tele.com email2@tele.com"
+            text="قم بإرسال إيميلات المستلمين بهذه الطريقة:\nemail@tele.com email2@tele.com"
         )
     elif call.data == 'add_sender':
         pending_actions[user_id] = 'add_sender'
         bot.edit_message_text(
             chat_id=call.message.chat.id,
             message_id=call.message.message_id,
-            text="🔵 قم بإرسال حسابات الإرسال بهذه الطريقة:\nemail1:pass1\nemail2:pass2"
+            text="قم بإرسال حسابات الإرسال بهذه الطريقة:\nemail1:pass1\nemail2:pass2"
         )
     elif call.data == 'set_subject_message':
         pending_actions[user_id] = 'set_subject_message'
         bot.edit_message_text(
             chat_id=call.message.chat.id,
             message_id=call.message.message_id,
-            text='🟡 الرجاء إرسال الموضوع والنص بهذه الطريقة: الموضوع:النص'
+            text='الرجاء إرسال الموضوع والنص بهذه الطريقة: الموضوع:النص'
         )
     elif call.data == 'set_interval_message_count':
         pending_actions[user_id] = 'set_interval_message_count'
         bot.edit_message_text(
             chat_id=call.message.chat.id,
             message_id=call.message.message_id,
-            text='🟠 الرجاء إرسال الفاصل الزمني بالثواني وعدد الرسائل بهذه الطريقة: الثواني:عدد الرسائل'
+            text='الرجاء إرسال الفاصل الزمني بالثواني وعدد الرسائل بهذه الطريقة: الثواني:عدد الرسائل'
         )
     elif call.data == 'start_sending':
         pending_actions.pop(user_id, None)
         bot.edit_message_text(
             chat_id=call.message.chat.id,
             message_id=call.message.message_id,
-            text='🟢 جارٍ بدء إرسال الرسائل...'
+            text='جارٍ بدء إرسال الرسائل...'
         )
         start_sending(user_id)
     elif call.data == 'show_accounts':
@@ -168,14 +170,14 @@ def handle_callback(call):
         bot.edit_message_text(
             chat_id=call.message.chat.id,
             message_id=call.message.message_id,
-            text='🔴 تم مسح جميع المعلومات بنجاح!'
+            text='تم مسح جميع المعلومات بنجاح!'
         )
     elif call.data == 'delete_email':
         pending_actions[user_id] = 'delete_email'
         bot.edit_message_text(
             chat_id=call.message.chat.id,
             message_id=call.message.message_id,
-            text='🟤 الرجاء إرسال رقم الحساب الذي ترغب في حذفه.'
+            text='الرجاء إرسال رقم الحساب الذي ترغب في حذفه.'
         )
     elif call.data == 'stop_sending':
         stop_sending_callback(call)
@@ -184,7 +186,7 @@ def handle_callback(call):
         bot.edit_message_text(
             chat_id=call.message.chat.id,
             message_id=call.message.message_id,
-            text='🟢 الرجاء إرسال ID الشخص الذي تريد إضافته'
+            text='الرجاء إرسال ID الشخص الذي تريد إضافته'
         )
     elif call.data == 'show_subscribers' and user_id == admin_id:
         show_subscribers(call.message)
@@ -193,7 +195,7 @@ def handle_callback(call):
         bot.edit_message_text(
             chat_id=call.message.chat.id,
             message_id=call.message.message_id,
-            text='🔴 الرجاء إرسال ID الشخص الذي تريد حذفه'
+            text='الرجاء إرسال ID الشخص الذي تريد حذفه'
         )
     elif call.data.startswith('duration_') and user_id == admin_id:
         handle_subscription_duration(call, admin_id, call.data)
@@ -290,8 +292,8 @@ def set_recipient_email(message, user_id):
     user_data[user_id]['recipients'].append(recipient_email)
 
     yes_no_keyboard = types.InlineKeyboardMarkup(row_width=2)
-    yes_button = types.InlineKeyboardButton(text="🟢 نعم", callback_data='add_more_subject_message')
-    no_button = types.InlineKeyboardButton(text="🔴 لا", callback_data='finish_subject_message')
+    yes_button = types.InlineKeyboardButton(text="نعم", callback_data='add_more_subject_message')
+    no_button = types.InlineKeyboardButton(text="لا", callback_data='finish_subject_message')
     yes_no_keyboard.add(yes_button, no_button)
 
     bot.reply_to(message, 'تم تعيين إيميل المستلم بنجاح! هل تريد إضافة موضوع ونص آخر؟', reply_markup=yes_no_keyboard)
@@ -390,12 +392,12 @@ def send_emails(user_id, user_info):
     klisha_sent_counts = {index: 0 for index in range(len(klishes_subjects))}
 
     initial_message = (
-        "🟢 بدأت عملية الإرسال..\n"
+        "بدأت عملية الإرسال..\n"
         "أرسل /stop للإيقاف"
     )
 
     status_keyboard = types.InlineKeyboardMarkup(row_width=2)
-    stop_button = types.InlineKeyboardButton(text="🛑 إيقاف الإرسال", callback_data='stop_sending')
+    stop_button = types.InlineKeyboardButton(text="إيقاف الإرسال", callback_data='stop_sending')
     status_keyboard.add(stop_button)
 
     sent_message = send_limited_message(user_id, initial_message, reply_markup=status_keyboard)
@@ -405,8 +407,8 @@ def send_emails(user_id, user_info):
         if len(blocked_senders) == len(user_info['email_senders']):
             final_message = (
                 f"تم الانتهاء.\n"
-                f"🟢 تم إرسال: {success_count}\n"
-                f"🔴 فشل أثناء الإرسال: {error_count}\n"
+                f"تم إرسال: {success_count}\n"
+                f"فشل أثناء الإرسال: {error_count}\n"
                 "جميع حسابات الإرسال متوقفة أو محظورة."
             )
             edit_limited_message_text(chat_id=user_id, message_id=prev_message_id, text=final_message)
@@ -420,9 +422,9 @@ def send_emails(user_id, user_info):
                 if user_info.get('stop_sending'):
                     del user_info['stop_sending']
                     final_message = (
-                        f"🛑 تم إيقاف عملية الإرسال.\n"
-                        f"🟢 تم إرسال: {success_count}\n"
-                        f"🔴 فشل أثناء الإرسال: {error_count}\n"
+                        f"تم إيقاف عملية الإرسال.\n"
+                        f"تم إرسال: {success_count}\n"
+                        f"فشل أثناء الإرسال: {error_count}\n"
                     )
                     send_limited_message(user_id, final_message)
                     return
@@ -450,18 +452,18 @@ def send_emails(user_id, user_info):
             remaining_messages = total_messages - messages_sent
 
             live_keyboard = types.InlineKeyboardMarkup(row_width=2)
-            sent_button = types.InlineKeyboardButton(text=f"🟢 تم إرسال: {success_count}", callback_data='noop')
-            error_button = types.InlineKeyboardButton(text=f"🔴 فشل: {error_count}", callback_data='noop')
-            remaining_button = types.InlineKeyboardButton(text=f"🟡 المتبقي: {remaining_messages}", callback_data='noop')
-            stop_btn = types.InlineKeyboardButton(text="🛑 إيقاف الإرسال", callback_data='stop_sending')
+            sent_button = types.InlineKeyboardButton(text=f"تم إرسال: {success_count}", callback_data='noop')
+            error_button = types.InlineKeyboardButton(text=f"فشل: {error_count}", callback_data='noop')
+            remaining_button = types.InlineKeyboardButton(text=f"المتبقي: {remaining_messages}", callback_data='noop')
+            stop_btn = types.InlineKeyboardButton(text="إيقاف الإرسال", callback_data='stop_sending')
             live_keyboard.add(sent_button, error_button, remaining_button, stop_btn)
 
             for index, count in klisha_sent_counts.items():
-                klishe_button = types.InlineKeyboardButton(text=f"🔵 إدخال {index + 1}: {count}", callback_data='noop')
+                klishe_button = types.InlineKeyboardButton(text=f"إدخال {index + 1}: {count}", callback_data='noop')
                 live_keyboard.add(klishe_button)
 
             status_message = (
-                "🟡 جاري التنفيذ...\n"
+                "جاري التنفيذ...\n"
                 "أرسل /stop للإيقاف"
             )
             try:
@@ -477,8 +479,8 @@ def send_emails(user_id, user_info):
 
     final_message = (
         f"تم الانتهاء.\n"
-        f"🟢 تم إرسال: {success_count}\n"
-        f"🔴 فشل أثناء الإرسال: {error_count}\n"
+        f"تم إرسال: {success_count}\n"
+        f"فشل أثناء الإرسال: {error_count}\n"
     )
     edit_limited_message_text(chat_id=user_id, message_id=prev_message_id, text=final_message)
 
