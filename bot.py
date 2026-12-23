@@ -16,8 +16,8 @@ API_ID = int(os.getenv("TG_API_ID", "39688640"))
 API_HASH = os.getenv("TG_API_HASH", "78e7fa93ba42cadd097c01c5069ee40b")
 SESSION_NAME = os.getenv("TG_SESSION", "report_session")
 
-GMAIL_USER = os.getenv("GMAIL_USER", "your_email@gmail.com")
-GMAIL_PASSWORD = os.getenv("GMAIL_APP_PASSWORD", "ضع_كلمة_سر_التطبيق_هنا")
+GMAIL_USER = os.getenv("GMAIL_USER", "lokmam1919.vv@gmail.com")
+GMAIL_PASSWORD = os.getenv("GMAIL_PASSWORD = os.getenv("GMAIL_APP_PASSWORD", "ynrf cdxs bdua lomb")
 
 bot = telebot.TeleBot(API_TOKEN)
 
