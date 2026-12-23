@@ -9,8 +9,8 @@ from telebot import types
 from telethon.sync import TelegramClient
 
 # --- إعدادات البوت والحساب (يُفضّل وضعها في متغيرات البيئة) ---
-API_TOKEN = os.getenv("BOT_TOKEN", "ضع_توكن_البوت_هنا")
-OWNER_ID = int(os.getenv("OWNER_ID", "123456789"))
+API_TOKEN = os.getenv("BOT_TOKEN", "9038554834:AAHZk_DmNwSpEoAPsJET-n4G4GFPpp4-RXM")
+OWNER_ID = int(os.getenv("OWNER_ID", "9136922044"))
 
 API_ID = int(os.getenv("TG_API_ID", "39688640"))
 API_HASH = os.getenv("TG_API_HASH", "78e7fa93ba42cadd097c01c5069ee40b")
