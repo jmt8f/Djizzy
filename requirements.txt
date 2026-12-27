@@ -1,8 +1,0 @@
-pycryptodome
-httpx
-urllib3
-protobuf-decoder
-google-play-scraper
-protobuf
-flask
-aiohttp
